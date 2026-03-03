@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Paru 🎂</title>
+
+<style>
+body{
+  margin:0;
+  overflow:hidden;
+  background:black;
+  color:white;
+  font-family:Arial;
+  text-align:center;
+}
+
+#count{
+  position:absolute;
+  top:40%;
+  width:100%;
+  font-size:80px;
+  font-weight:bold;
+}
+
+#main{
+  display:none;
+  padding:20px;
+}
+
+h1{
+  font-size:32px;
+  animation:glow 1s infinite alternate;
+}
+
+@keyframes glow{
+  from{ text-shadow:0 0 10px pink;}
+  to{ text-shadow:0 0 30px red;}
+}
+
+#slideshow{
+  width:220px;
+  height:220px;
+  margin:20px auto;
+  border-radius:20px;
+  overflow:hidden;
+  border:5px solid pink;
+  box-shadow:0 0 20px pink;
+}
+
+#slideshow img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+button{
+  padding:10px 20px;
+  font-size:16px;
+  background:pink;
+  border:none;
+  border-radius:10px;
+  color:white;
+  margin-top:15px;
+}
+
+canvas{
+  position:absolute;
+  top:0;
+  left:0;
+}
+
+.balloon{
+  width:40px;
+  height:60px;
+  border-radius:50%;
+  position:absolute;
+  animation:float 8s linear infinite;
+}
+
+@keyframes float{
+  from{bottom:-100px;}
+  to{bottom:100%;}
+}
+
+.candle{
+  width:10px;
+  height:30px;
+  background:white;
+  margin:0 auto;
+  position:relative;
+}
+
+.flame{
+  width:10px;
+  height:15px;
+  background:orange;
+  border-radius:50%;
+  position:absolute;
+  top:-15px;
+  animation:flicker 0.3s infinite alternate;
+}
+
+@keyframes flicker{
+  from{transform:scale(1);}
+  to{transform:scale(1.2);}
+}
+</style>
+</head>
+
+<body>
+
+<div id="count">3</div>
+
+<div id="main">
+  <h1>🎉 HAPPY BIRTHDAY PARU 🎉</h1>
+
+  <div id="slideshow">
+    <img id="slideImg" src="photo1.jpg">
+  </div>
+
+  <div class="candle">
+    <div class="flame" id="flame"></div>
+  </div>
+
+  <br>
+
+  <button onclick="cutCake()">🎂 Cut Cake</button>
+</div>
+
+<canvas id="fireworks"></canvas>
+
+<audio id="music" src="birthday.mp3"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
